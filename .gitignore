@@ -131,3 +131,7 @@ dist
 data
 .space
 .vercel
+
+# Cloudflare local state and secrets
+.wrangler/
+.dev.vars*
