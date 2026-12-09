@@ -39,7 +39,8 @@ test('R2 miss persists the image and a normalized hit does not contact upstream'
       assert.equal(options.headers.authorization, 'Bearer private-test-token');
       return Response.json({ cover_url: 'https://img1.doubanio.com/cover.jpg' });
     }
-    assert.equal(options.headers, undefined);
+    assert.deepEqual(options.headers, { referer: 'https://www.douban.com/' });
+    assert.equal(url.searchParams.has('apiKey'), false);
     return new Response(jpeg);
   });
   const a = await worker.fetch(incoming(), env);

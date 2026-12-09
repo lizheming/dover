@@ -98,7 +98,11 @@ async function fetchCover(type, id, env) {
   let url = coverUrl(type === 'celebrity' ? subject.cover_img?.url : subject.cover_url);
   for (let attempt = 0; attempt <= 2; attempt++) {
     // Deliberately do not forward the metadata API token or key to the image host.
-    const response = await fetch(url, { redirect: 'manual', signal });
+    const response = await fetch(url, {
+      headers: { referer: 'https://www.douban.com/' },
+      redirect: 'manual',
+      signal,
+    });
     if (REDIRECT_STATUS.has(response.status)) {
       const location = response.headers.get('location');
       await response.body?.cancel();
